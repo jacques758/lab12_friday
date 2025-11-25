@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React from 'react';
+import LoginForm from './components/LoginForm';
+import Profile from './components/Profile';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={styles.app}>
+      <h1>Redux + JWT Demo</h1>
+      <p>
+        This small app demonstrates <strong>React Redux</strong> (State, Store, Reducer,
+        Actions, Dispatch, Subscribe) and a <strong>fake JWT</strong> login.
+      </p>
+
+      <LoginForm />
+      <Profile />
     </div>
   );
 }
+
+const styles = {
+  app: {
+    fontFamily: 'sans-serif',
+    padding: '1.5rem',
+  },
+};
 
 export default App;

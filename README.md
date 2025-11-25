@@ -1,70 +1,72 @@
-# Getting Started with Create React App
+# React Redux + JWT Demo
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is a small self-directed exercise to practice **React**, **Redux**, and **JWT (JSON Web Token)** concepts.
 
-## Available Scripts
+It was created using `create-react-app`.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Technologies
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React
+- Redux
+- React-Redux
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Concepts Demonstrated
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Redux
 
-### `npm run build`
+0. **State**
+   - The global Redux state contains an `auth` slice:
+     - `token`: fake JWT string
+     - `user`: decoded user information (username, role, issuedAt)
+     - `loading`: indicates login is in progress
+     - `error`: holds login error messages
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Store**
+   - `store.js` creates a Redux `store` using `createStore` and a root reducer.
+   - The store holds the entire state tree and is passed to the app via `Provider`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. **Reducer**
+   - `authReducer.js` is a pure function `(state, action) => newState`.
+   - It handles actions like `LOGIN_REQUEST`, `LOGIN_SUCCESS`, `LOGIN_FAILURE`, and `LOGOUT`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. **Action**
+   - Action objects describe what happened, for example:
+     - `{ type: 'auth/LOGIN_REQUEST' }`
+     - `{ type: 'auth/LOGIN_SUCCESS', payload: { token, user } }`
+   - There are helper action creators in `authReducer.js`.
 
-### `npm run eject`
+4. **Dispatch**
+   - Components dispatch actions to the store.
+   - In `LoginForm`, when the user submits the form:
+     - `dispatch(loginRequest())`
+     - After calling the fake API:
+       - `dispatch(loginSuccess(token, user))` or `dispatch(loginFailure(error))`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+5. **Subscribe**
+   - In `index.js`, `store.subscribe` is used to log the new state to the console each time an action is dispatched.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### JWT (JSON Web Token)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- A fake JWT is generated in `fakeApi.js`:
+  - Structure: `header.payload.signature`
+  - `header` and `payload` are encoded using Base64.
+- When the user logs in with:
+  - Username: `admin`
+  - Password: `password`
+- The fake API returns a token that is:
+  - Saved in Redux state
+  - Decoded to extract user data (username, role, issuedAt)
+- The `Profile` component:
+  - Reads the token and decoded user from Redux
+  - Acts like a protected route: it only shows user information if the token exists.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+however io could test properly the login functionality and the website because  of some module not found error. in app and store js files
